@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Suku Cadang Truk | PT Kemala Terang Abadi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+ <header class="topbar">
+  <nav class="wrap">
+    <a class="brandx" href="index.html">
+      <img src="logo/logokta.png" alt="Logo KTA" />
+      <span>KEMALA<br />TERANG ABADI</span>
+    </a>
+    <button class="burger" aria-label="Menu" onclick="this.closest('nav').classList.toggle('buka')">☰</button>
+    <a href="index.html">Produk</a>
+    <a href="profil.html">Tentang Kami</a>
+    <a href="profil.html#kontak">Kontak</a>
+    <a class="masuk" href="akun.html">Masuk</a>
+    <a class="daftar" href="akun.html">Daftar Akun</a>
+    <a class="troli" href="keranjang.html" aria-label="Keranjang">🛒<span id="jml" class="badge"></span></a>
+  </nav>
+</header>
+
+<script>
+  (function () {
+    try {
+      const u = JSON.parse(localStorage.getItem('kta-user'));
+      if (u && u.nama) {
+        const masuk = document.querySelector('.topbar .masuk');
+        const daftar = document.querySelector('.topbar .daftar');
+        if (masuk) {
+          masuk.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+          masuk.className = 'avatar';
+          masuk.title = 'Profil ' + u.nama;
+          masuk.setAttribute('aria-label', 'Profil ' + u.nama);
+        }
+        if (daftar) daftar.remove();
+      }
+    } catch (e) {}
+  })();
+</script>
+    <main>
+      <section class="utama">
+        <div class="wrap">
+          <p class="label">Supplier suku cadang truk</p>
+          <h1>Partner terbaik<br />kebutuhan<br /><span>suku cadang truk</span></h1>
+          <p class="teks">PT Kemala Terang Abadi berpengalaman lebih dari 15 tahun menyediakan komponen untuk armada Anda.</p>
+          <a class="btn" href="index.html">Cari suku cadang →</a>
+          <a class="btn garis" href="profil.html#tentang">Tentang kami</a>
+        </div>
+      </section>
+      <section id="tentang">
+        <div class="wrap">
+          <h2>Tentang kami</h2>
+          <p>PT Kemala Terang Abadi adalah supplier segala suku cadang truk dengan kualitas terbaik. Kami berusaha menjadi partner yang baik dengan menjaga ketersediaan stok dan kualitas, sehingga kepuasan customer dapat tercapai.</p>
+          <div class="slider">
+            <div class="track">
+              <img alt="Gudang suku cadang" src="foto/tp1.jpeg" />
+              <img alt="Rak stok gudang" src="foto/tp2.jpeg" />
+              <img alt="Gudang suku cadang" src="foto/tp3.jpeg" />
+              <img alt="Gudang suku cadang" src="foto/tp4.jpeg" />
+              <img src="foto/tentang3.jpg" alt="Foto perusahaan" onerror="this.remove()" /><img src="foto/tentang4.jpg" alt="Foto perusahaan" onerror="this.remove()" /><img
+                src="foto/tentang5.jpg"
+                alt="Foto perusahaan"
+                onerror="this.remove()"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="alt">
+        <div class="wrap two">
+          <div>
+            <h2>Visi</h2>
+            <ul>
+              <li>Menjadi supplier suku cadang truk yang terkemuka dan terpercaya di Indonesia.</li>
+              <li>Menyediakan spare part yang berkualitas.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Misi</h2>
+            <ul>
+              <li>Memberikan pelayanan suku cadang truk yang cepat dan tepat, sesuai kebutuhan pelanggan.</li>
+              <li>Menyediakan produk spare part berkualitas demi memenuhi permintaan pelanggan.</li>
+              <li>Menjadi mitra yang handal dan dapat diandalkan memenuhi kebutuhan sparepart di mana pun dan kapan pun.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section class="partners-section">
+      <div class="partners-header">
+        <h2>Produsen Suku Cadang Terpercaya</h2>
+        <p>Kami menyediakan suku cadang secara eksklusif dari pemasok ternama, dengan menjamin kualitas dan keandalan tertinggi. Pilihan kami mencakup produk dari produsen terkemuka.</p>
+      </div>
+
+      <div class="logo-slider">
+        <div class="logo-track">
+          <!-- KELOMPOK PERTAMA -->
+          <div class="logo-group">
+            <div class="logo-card"><img src="logo/1.jpeg" alt="1" /></div>
+            <div class="logo-card"><img src="logo/2.jpeg" alt="2" /></div>
+            <div class="logo-card"><img src="logo/3.jpeg" alt="3" /></div>
+            <div class="logo-card"><img src="logo/4.jpeg" alt="4" /></div>
+            <div class="logo-card"><img src="logo/5.jpeg" alt="5" /></div>
+            <div class="logo-card"><img src="logo/6.jpeg" alt="6" /></div>
+            <div class="logo-card"><img src="logo/7.jpeg" alt="7" /></div>
+            <div class="logo-card"><img src="logo/8.jpeg" alt="8" /></div>
+            <div class="logo-card"><img src="logo/9.jpeg" alt="9" /></div>
+            <div class="logo-card"><img src="logo/10.jpeg" alt="10" /></div>
+          </div>
+
+          <!-- KELOMPOK KEDUA (DUPLIKASI) -->
+          <div class="logo-group" aria-hidden="true">
+            <div class="logo-card"><img src="logo/1.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/2.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/3.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/4.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/5.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/6.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/7.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/8.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/9.jpeg" alt="" /></div>
+            <div class="logo-card"><img src="logo/10.jpeg" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="foot" id="kontak">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h3>PT Kemala Terang Abadi</h3>
+            <p>Supplier suku cadang truk yang menjaga ketersediaan stok dan kualitas.</p>
+          </div>
+          <div>
+            <h3>Hubungi kami</h3>
+            <p>
+              Jl. Tamansari 1 No.6, Maphar, Jakarta Barat 11160<br />Telp. <a href="tel:+62216253530">021-625-3530</a><br />WhatsApp <a href="https://wa.me/6289529984374">089529984374</a><br /><a href="mailto:kemalaterangabadi@gmail.com"
+                >kemalaterangabadi@gmail.com</a
+              >
+            </p>
+          </div>
+          <div>
+            <h3>Jelajahi</h3>
+            <p><a href="index.html">Tentang kami</a><br /><a href="index.html">Suku cadang truk</a></p>
+          </div>
+        </div>
+        <div class="partner">
+          <div>
+            <h4>Pembayaran</h4>
+            <span class="logo"><img src="logo/bca.png" alt="BCA" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/mandiri.png" alt="Mandiri" onerror="this.replaceWith(this.alt)" /></span
+            ><span class="logo"><img src="logo/bni.png" alt="BNI" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/qris.png" alt="QRIS" onerror="this.replaceWith(this.alt)" /></span>
+          </div>
+          <div>
+            <h4>Pengiriman</h4>
+            <span class="logo"><img src="logo/jne.png" alt="JNE" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/jnt.png" alt="J&amp;T Cargo" onerror="this.replaceWith(this.alt)" /></span
+            ><span class="logo"><img src="logo/indah.png" alt="Indah Cargo" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/dakota.png" alt="Dakota Cargo" onerror="this.replaceWith(this.alt)" /></span>
+          </div>
+        </div>
+
+        <p>© 2026 PT Kemala Terang Abadi</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="konten.js"></script>
+    <script src="slider.js"></script>
+    <script src="bayar.js"></script>
+    <script>
+      document.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => a.closest('nav').classList.remove('buka')));
+    </script>
+    <script src="menu.js"></script>
+  </body>
+</html>

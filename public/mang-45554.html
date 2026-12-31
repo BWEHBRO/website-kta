@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin | PT Kemala Terang Abadi</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.5 Arial,
+          sans-serif;
+        background: #f5f7fa;
+        color: #0b1b36;
+      }
+      header {
+        background: #0b1b36;
+        color: #fff;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+      }
+      .kotak {
+        background: #fff;
+        border: 1px solid #e1e6ef;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      #login {
+        max-width: 360px;
+        margin: 40px auto;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      input {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cfd6e3;
+        border-radius: 7px;
+        font: inherit;
+        font-weight: 400;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0 16px;
+      }
+      .cek {
+        display: inline-block;
+        margin-right: 16px;
+        font-weight: 400;
+      }
+      .cek input {
+        display: inline;
+        width: auto;
+        margin-right: 6px;
+      }
+      button {
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 7px;
+        background: #004fc8;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.abu {
+        background: #e6e9ee;
+        color: #0b1b36;
+      }
+      button.merah {
+        background: #c62828;
+      }
+      .tabel {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid #e1e6ef;
+      }
+      td img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+      #pesan {
+        font-weight: 700;
+        color: #004fc8;
+      }
+    </style>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header><b>Admin PT Kemala Terang Abadi</b><button id="keluar" class="abu" hidden>Keluar</button></header>
+    <main>
+      <p id="pesan" role="status"></p>
+      <form id="login" class="kotak">
+        <h2>Masuk admin</h2>
+        <label>Email<input name="email" type="email" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button>Masuk</button>
+      </form>
+      <div id="panel" hidden>
+        <form id="form" class="kotak">
+          <h2 id="judul">Tambah produk</h2>
+          <div class="grid">
+            <label>Nama produk<input name="nama" required /></label>
+            <label>Nomor part<input name="nomor_part" /></label>
+            <label>Kategori<input name="kategori" list="kat" required /></label>
+            <label>Harga (angka saja)<input name="harga" type="number" min="0" step="1" /></label>
+            <label>Diskon (%)<input name="diskon" type="number" min="0" max="100" value="0" /></label>
+            <label>Foto<input name="foto" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+          </div>
+          <datalist id="kat">
+            <option>Pengereman &amp; udara</option>
+            <option>Kopling</option>
+            <option>Filter</option>
+            <option>Suspensi</option>
+          </datalist>
+          <p><b>Merek truk</b></p>
+          <div id="merek"></div>
+          <label class="cek"><input name="aktif" type="checkbox" checked />Tampilkan di website</label>
+          <p><button id="simpan">Simpan</button> <button type="button" id="batal" class="abu">Batal</button></p>
+        </form>
+        <div class="kotak tabel">
+          <h2>Daftar produk</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>No. Part</th>
+                <th>Harga</th>
+                <th>Diskon</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="daftar"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="admin-semua.js"></script>
+    <script src="admin-bayar.js"></script>
+    <script src="admin-hapus.js"></script>
+  </body>
+</html>

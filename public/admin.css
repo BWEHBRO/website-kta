@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  background: #f1f4f9;
+  font-size: 14px;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 64px;
+  z-index: 20;
+  background: #fff;
+  color: #0b1b36;
+  border-bottom: 1px solid #e1e6ef;
+  padding: 0 24px;
+}
+header b {
+  font-size: 16px;
+  font-weight: 800;
+}
+header b::before {
+  content: 'KTA';
+  background: #004fc8;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-right: 12px;
+  font-size: 13px;
+}
+main {
+  max-width: none;
+  padding: 88px 28px 40px;
+}
+h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* menu samping */
+/* Area dashboard */
+#panel {
+  margin-left: 232px;
+  width: calc(100% - 232px);
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0 24px;
+}
+#tab {
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 232px;
+  flex-direction: column;
+  flex-wrap: nowrap !important;
+  margin: 0 !important;
+  padding: 20px 14px;
+  background: #0b1b36;
+}
+#tab button,
+#tab button.abu {
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: transparent;
+  color: #b9c4d8;
+  font-weight: 600;
+}
+#tab button:hover {
+  background: #ffffff14;
+  color: #fff;
+}
+#tab button:not(.abu) {
+  background: #004fc8;
+  color: #fff;
+}
+#tab button::before {
+  margin-right: 12px;
+}
+#tab button:nth-child(1)::before {
+  content: '🧾';
+}
+#tab button:nth-child(2)::before {
+  content: '📦';
+}
+#tab button:nth-child(3)::before {
+  content: '🖼️';
+}
+#tab button:nth-child(4)::before {
+  content: '🚚';
+}
+
+/* kartu */
+.kotak {
+  border: 0;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 12px #0b1b3610;
+}
+main {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 88px 0 40px;
+}
+#pesan:empty {
+  display: none;
+}
+input,
+select,
+textarea {
+  border: 1px solid #d3dae6;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b1b36;
+}
+select {
+  padding: 8px 10px;
+}
+textarea {
+  margin-top: 4px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #004fc8;
+  border-color: transparent;
+}
+input[type='file'] {
+  background: #f7f9fc;
+  border-style: dashed;
+  margin-bottom: 12px;
+}
+button {
+  border-radius: 8px;
+  transition: 0.15s;
+}
+button:hover {
+  filter: brightness(0.93);
+}
+
+/* tabel */
+th {
+  background: #f4f6fa;
+  color: #667085;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+td {
+  vertical-align: middle;
+}
+tbody tr:hover {
+  background: #f8faff;
+}
+td img {
+  border: 1px solid #e1e6ef;
+  border-radius: 8px;
+  background: #fff;
+}
+td input {
+  min-width: 110px;
+}
+
+/* masuk */
+#login {
+  margin: 60px auto;
+  border-top: 4px solid #004fc8;
+}
+#login button {
+  width: 100%;
+  padding: 12px;
+}
+
+@media (max-width: 850px) {
+  main {
+    padding: 80px 14px 30px;
+  }
+
+  #panel {
+    margin-left: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  #pesan {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  #tab {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 16px !important;
+  }
+
+  #tab button {
+    white-space: nowrap;
+  }
+}
+main:has(#panel[hidden]) #pesan {
+  margin-left: 0;
+  text-align: center;
+}
+
+/* samakan dengan menu website */
+header {
+  background: #0b1b36;
+  color: #fff;
+  border-bottom: 1px solid #ffffff1f;
+}
+header b {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+header b::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin-right: 12px;
+  border-radius: 0;
+  background: url('logo/logokta.png') center/contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+header b::after {
+  content: '';
+  order: -1;
+}
+header button.abu {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #ffffff44;
+}
+h2 {
+  color: #0b1b36;
+}
+th {
+  background: #eef3fb;
+}
+#login h2 {
+  text-align: center;
+}
+#login::before {
+  content: '';
+  display: block;
+  height: 64px;
+  margin-bottom: 12px;
+  background: url('logo/logokta.png') center/contain no-repeat;
+}
+
+/* Pesanan tampil sebagai kartu, tanpa geser ke samping */
+.tabel:has(#pesananList) {
+  overflow: visible;
+}
+.tabel:has(#pesananList) thead {
+  display: none;
+}
+.tabel:has(#pesananList) table,
+#pesananList {
+  display: block;
+}
+#pesananList tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+}
+#pesananList td {
+  display: block;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+#pesananList td::before {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #667085;
+}
+#pesananList td:nth-child(1)::before {
+  content: 'Pesanan';
+}
+#pesananList td:nth-child(2)::before {
+  content: 'Pembeli';
+}
+#pesananList td:nth-child(3)::before {
+  content: 'Barang';
+}
+#pesananList td:nth-child(4)::before {
+  content: 'Total';
+}
+#pesananList td:nth-child(5)::before {
+  content: 'Status';
+}
+#pesananList td:nth-child(6)::before {
+  content: 'Resi';
+}
+#pesananList select,
+#pesananList td input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+#pesananList td:nth-child(7) {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+}
+#pesananList td:nth-child(7) button {
+  margin: 0 !important;
+}
+#pesananList td[colspan] {
+  grid-column: 1/-1;
+}
+#pesananList td[colspan]::before {
+  content: none;
+}
+
+@media (max-width: 600px) {
+  #pesananList tr {
+    grid-template-columns: 1fr;
+  }
+}

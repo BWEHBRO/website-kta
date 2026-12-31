@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sparepart Truk Scania, Volvo, Hino di Jakarta | PT Kemala Terang Abadi</title>
+    <meta name="description" content="Jual suku cadang truk Scania, Volvo, UD Trucks, Hino, dan Mercedes-Benz di Jakarta Barat. Konsultasi dan pemesanan lewat WhatsApp." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <script src="merek.js"></script>
+  <header class="topbar">
+  <nav class="wrap">
+    <a class="brandx" href="index.html">
+      <img src="logo/logokta.png" alt="Logo KTA" />
+      <span>KEMALA<br />TERANG ABADI</span>
+    </a>
+    <button class="burger" aria-label="Menu" onclick="this.closest('nav').classList.toggle('buka')">☰</button>
+    <a href="index.html">Produk</a>
+    <a href="profil.html">Tentang Kami</a>
+    <a href="profil.html#kontak">Kontak</a>
+    <a class="masuk" href="akun.html">Masuk</a>
+    <a class="daftar" href="akun.html">Daftar Akun</a>
+    <a class="troli" href="keranjang.html" aria-label="Keranjang">🛒<span id="jml" class="badge"></span></a>
+  </nav>
+</header>
+
+<script>
+  (function () {
+    try {
+      const u = JSON.parse(localStorage.getItem('kta-user'));
+      if (u && u.nama) {
+        const masuk = document.querySelector('.topbar .masuk');
+        const daftar = document.querySelector('.topbar .daftar');
+        if (masuk) {
+          masuk.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+          masuk.className = 'avatar';
+          masuk.title = 'Profil ' + u.nama;
+          masuk.setAttribute('aria-label', 'Profil ' + u.nama);
+        }
+        if (daftar) daftar.remove();
+      }
+    } catch (e) {}
+  })();
+</script>
+    <main>
+      <section>
+        <div class="wrap">
+          <h2>Belanja suku cadang truk</h2>
+          <div class="cari">
+            <select id="cat" aria-label="Kategori">
+              <option value="">Semua kategori</option>
+              <option>Pengereman &amp; udara</option>
+              <option>Kopling</option>
+              <option>Filter</option>
+              <option>Suspensi</option></select
+            ><input id="q" type="search" placeholder="Cari nama atau nomor part" aria-label="Cari" /><button class="btn" id="cari">Cari</button>
+          </div>
+          <p id="kosong" hidden>
+            Tidak ditemukan. Tanyakan lewat
+            <a href="https://wa.me/6289529984374">WhatsApp</a>.
+          </p>
+          <div class="shop">
+            <aside>
+              <h3>Kategori</h3>
+              <button data-pilih="">Semua kategori</button>
+              <button data-pilih="Pengereman &amp; udara">Pengereman &amp; udara</button>
+              <button data-pilih="Kopling">Kopling</button>
+              <button data-pilih="Filter">Filter</button>
+              <button data-pilih="Suspensi">Suspensi</button>
+            </aside>
+            <div>
+              <p id="jumlah"></p>
+              <div class="grid list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" id="kontak">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h3>PT Kemala Terang Abadi</h3>
+            <p>Supplier suku cadang truk yang menjaga ketersediaan stok dan kualitas.</p>
+          </div>
+          <div>
+            <h3>Hubungi kami</h3>
+            <p>
+              Jl. Tamansari 1 No.6, Maphar, Jakarta Barat 11160<br />Telp. <a href="tel:+62216253530">021-625-3530</a><br />WhatsApp <a href="https://wa.me/6289529984374">089529984374</a><br /><a href="mailto:kemalaterangabadi@gmail.com"
+                >kemalaterangabadi@gmail.com</a
+              >
+            </p>
+          </div>
+          <div>
+            <h3>Jelajahi</h3>
+            <p><a href="profil.html">Tentang kami</a><br /><a href="index.html">Suku cadang truk</a></p>
+          </div>
+        </div>
+        <div class="partner">
+          <div>
+            <h4>Pembayaran</h4>
+            <span class="logo"><img src="logo/bca.png" alt="BCA" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/mandiri.png" alt="Mandiri" onerror="this.replaceWith(this.alt)" /></span
+            ><span class="logo"><img src="logo/bni.png" alt="BNI" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/qris.png" alt="QRIS" onerror="this.replaceWith(this.alt)" /></span>
+          </div>
+          <div>
+            <h4>Pengiriman</h4>
+            <span class="logo"><img src="logo/jne.png" alt="JNE" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/jnt.png" alt="J&amp;T Cargo" onerror="this.replaceWith(this.alt)" /></span
+            ><span class="logo"><img src="logo/indah.png" alt="Indah Cargo" onerror="this.replaceWith(this.alt)" /></span><span class="logo"><img src="logo/dakota.png" alt="Dakota Cargo" onerror="this.replaceWith(this.alt)" /></span>
+          </div>
+        </div>
+        <p>© 2026 PT Kemala Terang Abadi</p>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => a.closest('nav').classList.remove('buka')));
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="produk.js"></script>
+    <script src="bayar.js"></script>
+  </body>
+</html>

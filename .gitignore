@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.env
+*.csv
+*.xlsx
+*.zip
+cadangan/
