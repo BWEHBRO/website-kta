@@ -369,14 +369,24 @@ $('excel').onchange = async (e) => {
     const { data: merek, error } = await db.from('merek').select('nama');
     if (error) throw error;
     const dikenal = merek.map((m) => m.nama),
-      namaAda = new Set(),
+      namaAda = new Map(),
       salah = [];
     const angka = (v) => (String(v).trim() === '' ? null : Number(v));
+    // satu sel boleh berisi banyak nomor part
+    const pecah = (v) =>
+      String(v)
+        .split(/[\r\n;,/]+/)
+        .flatMap((s) => {
+          s = s.trim();
+          return /^\d{6,}(\s+\d{6,})+$/.test(s) ? s.split(/\s+/) : [s];
+        })
+        .filter(Boolean);
 
     siap = baris.map((b, i) => {
+      const nomor = pecah(b.nomor_part);
       const x = {
         nama: String(b.nama).trim(),
-        nomor_part: String(b.nomor_part).trim() || null,
+        nomor_part: nomor.join(' / ') || null,
         kategori: String(b.kategori).trim(),
         merek_truk: String(b.merek_truk)
           .split(';')
@@ -387,13 +397,18 @@ $('excel').onchange = async (e) => {
       };
       const no = `Baris ${i + 2}: `;
       if (!x.nama || !x.kategori) salah.push(no + 'nama dan kategori wajib diisi');
-      if (namaAda.has(x.nama)) salah.push(no + 'nama dobel');
-      namaAda.add(x.nama);
+      // nomor part pertama ditambahkan ke nama agar nama yang sama tetap berbeda
+      if (nomor[0] && !x.nama.includes(nomor[0])) x.nama += ' ' + nomor[0];
+      // nama yang masih kembar diberi nomor urut: (2), (3), dan seterusnya
+      const asli = x.nama;
+      for (let n = 2; namaAda.has(x.nama); n++) x.nama = `${asli} (${n})`;
+      namaAda.set(x.nama, i + 2);
       if (x.harga !== null && !(Number.isInteger(x.harga) && x.harga >= 0)) salah.push(no + 'harga harus angka saja');
       if (!(Number.isInteger(x.diskon) && x.diskon >= 0 && x.diskon <= 100)) salah.push(no + 'diskon harus 0-100');
       x.merek_truk.filter((m) => !dikenal.includes(m)).forEach((m) => salah.push(no + 'merek tidak dikenal: ' + m));
       return x;
     });
+
     if (salah.length) {
       siap = [];
       const sisa = salah.length - 50;
@@ -450,11 +465,13 @@ $('banyak').onchange = async (e) => {
     try {
       const part = file.name.replace(/\.[^.]+$/, '');
       // Cari langsung di database, huruf besar/kecil dianggap sama
-      const { data: cocok, error: salahCari } = await db
+      const { data: hasil, error: salahCari } = await db
         .from('produk')
-        .select('id')
-        .ilike('nomor_part', part.replace(/[\\%_]/g, '\\$&'));
+        .select('id,nomor_part')
+        .ilike('nomor_part', `%${part.replace(/[\\%_]/g, '\\$&')}%`);
       if (salahCari) throw salahCari;
+      // cocok kalau salah satu nomor part barang sama persis dengan nama file
+      const cocok = hasil.filter((p) => p.nomor_part.toLowerCase().split(' / ').includes(part.trim().toLowerCase()));
       if (!cocok.length) throw new Error('nomor part tidak ditemukan');
       const url = await unggahFoto(file, part);
       const { error } = await db
