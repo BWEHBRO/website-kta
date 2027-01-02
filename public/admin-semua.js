@@ -774,7 +774,8 @@ ${TEKS.map(([k, l, n]) => `<label>${l}<textarea name="${k}" rows="${n}" style="d
 ${GAMBAR.map(([k, l, banyak]) => `<p><b>${l}</b></p><div id="g-${k}"></div><input type="file" data-gambar="${k}" accept="image/jpeg,image/png,image/webp" ${banyak ? 'multiple' : ''}>`).join('')}
 <p><button id="simpanKonten">Simpan perubahan</button></p></form>
 <div class="kotak" data-tab="Merek Truk"><h2>Merek truk</h2>
-<form id="merekForm"><input name="nama" placeholder="Nama merek baru" required><p><button>Tambah</button></p></form><div id="merekList"></div></div>`,
+<form id="merekForm" style="display:flex;gap:8px;max-width:480px;margin-bottom:16px"><input name="nama" placeholder="Nama merek baru" required><button>Tambah</button></form>
+<div id="merekList"></div></div>`,
 );
 
 // ---------- menu dashboard ----------

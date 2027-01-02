@@ -117,10 +117,14 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
   </head>
   <body>
-    <header><b>Admin PT Kemala Terang Abadi</b><button id="keluar" class="abu" hidden>Keluar</button></header>
+    <header>
+      <b>Admin PT Kemala Terang Abadi</b>
+      <a class="lihat" href="index.html" target="_blank" rel="noopener">Lihat website ↗</a>
+      <button id="keluar" class="abu" hidden>Keluar</button>
+    </header>
     <main>
       <p id="pesan" role="status"></p>
-      <form id="login" class="kotak">
+      <form id="login" class="kotak" hidden>
         <h2>Masuk admin</h2>
         <label>Email<input name="email" type="email" autocomplete="username" required /></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
@@ -171,8 +175,10 @@
     <script src="config.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script src="admin-semua.js"></script>
+    <script src="admin-kategori.js"></script>
     <script src="admin-bebas.js"></script>
     <script src="admin-bayar.js"></script>
     <script src="admin-hapus.js"></script>
+    <script src="admin-pro.js"></script>
   </body>
 </html>
